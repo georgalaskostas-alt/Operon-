@@ -238,3 +238,22 @@ Update the **status, evidence, pending work and tests** for each affected ID in 
 ## Strategic charter and reporting governance (2026-11-12)
 
 The user-approved five-pillar commercial vision, prioritized acceptance gates, baseline status, living backlog and detailed progress-reporting protocol are maintained in [OPERON_STRATEGIC_VISION.md](OPERON_STRATEGIC_VISION.md). Use that charter alongside this implementation registry. At each requested progress review, verify the repository and available test evidence, update both documents as appropriate, and commit changes. Updates are performed during active work, not autonomously in the background.
+
+## 14. Active decision and implementation register — 2026-11-22
+
+This section updates the 2026-10-28 baseline without rewriting historical evidence.
+
+| ID | Capability | Status | Evidence / next acceptance gate |
+|---|---|---|---|
+| OP-17 | Auth, unit membership and RLS | PARTIAL / BLOCKED on iPhone | Second DEV operator membership exists, but iPhone shows no assigned unit. Verify auth UID, project config, membership query/RLS and refresh behavior. |
+| OP-37 | Authorized active-unit selector inside OPERON | PLANNED | User chooses among server-authorized units; shared unit context, persistence, safe revocation and tests. |
+| OP-38 | Administration roles and scoped permission matrix | PLANNED | Independent System/Refinery/Unit Admin permissions, server-side checks, no self-elevation, least privilege. |
+| OP-39 | Administration Center for organization, units and memberships | PLANNED | Authorized create/edit/disable unit, assign/revoke membership, audit and permission tests. |
+| OP-40 | Controlled master-data administration | PLANNED | Equipment/tags/procedures: validated changes, provenance, revisioning, actor/reason audit. |
+| OP-16 | Shared handovers and acknowledgment | PARTIAL / TEST PENDING | Two-user end-to-end receipt remains blocked until OP-17 unit visibility is fixed. |
+
+**Development observations:** Second DEV test user B was given active `operator` membership in the same unit as the original operator, and a count query returned two active operators. The user-provided iPhone screenshot nevertheless says no unit is assigned. This is a client/backend identity or visibility diagnostic, **not** evidence that unit selection or admin management has been implemented.
+
+**Administration principles:** Admin permissions are separate from operator/foreman/coordinator/supervisor duties; all administrative mutations must be enforced server-side, scoped to an authorized organization, audited and protected against privilege escalation. A UI dropdown does not create authorization. No silent editing of historical handovers or receipt acknowledgments. Never ship service-role credentials in Flutter.
+
+**Execution priority:** fix OP-17 first; design OP-38; implement OP-37 and OP-39 incrementally; verify OP-16 cross-account; then OP-40. Track commits and tests against each ID. Update this register and `OPERON_STRATEGIC_VISION.md` during each active milestone.
