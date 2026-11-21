@@ -133,3 +133,27 @@ Provide a detailed progress report using the **latest repository state and avail
 - **Security:** Public/dev stack is not an approved refinery production architecture.
 - **Scope:** Avoid building all planned modules before proving OPERON Core.
 - **Commercial:** Prefer paid pilot followed by negotiated multi-year licensing/support if justified; no exclusivity or source-code transfer without legal/commercial evaluation.
+
+## 10. Decision update — 2026-11-22: Administration and unit selection
+
+**Product decision:** Introduce an OPERON Administration Center and in-app selection of the active authorized unit. These are CORE foundation prerequisites, not a replacement for the handover acceptance gate.
+
+**Administration scope (PLANNED, not implemented):** independent administrative authorization (System Admin, Refinery Admin, Unit Admin) separate from operational roles; refinery/department/unit structure; authorized membership/role management; equipment and tag registry; controlled procedure/data corrections; immutable audit trail capturing actor, timestamp, before/after and reason. Administrative rights must be server-enforced with least privilege; no self-promotion, unrestricted account creation, or service-role keys in mobile clients. Privileged edits to historical acknowledgments must not silently rewrite records.
+
+**Unit selection (PLANNED):** display only server-authorized units, persist a validated active-unit preference, propagate selected unit across cloud modules, and handle missing/revoked membership safely. The unit selector must never grant access on its own.
+
+**DEV evidence and blocker:** On 2026-11-19 a second test account (B) was assigned active `operator` membership for the existing DEV unit, and the database returned two active operators. On 2026-11-22 the user supplied an iPhone screenshot showing “Δεν έχει οριστεί μονάδα για τον λογαριασμό σας” while signed into a test account. The root cause is **NOT YET VERIFIED**; investigate exact auth UID, target Supabase project/configuration, membership visibility/RLS, and client state before claiming fixed. The two-account handover acknowledgment remains **BLOCKED** pending resolution.
+
+**New prioritized work items:**
+- **CORE-08 — BLOCKED:** diagnose missing unit on iPhone; acceptance: authenticated UID and project match DEV membership, correct unit loads, negative access checks pass.
+- **CORE-09 — TODO:** in-app authorized unit selection, shared active-unit context and persistence; acceptance: authorized selection works, revoked/unauthorized units rejected.
+- **ADMIN-01 — TODO:** admin roles and server-side permission matrix; acceptance: admin and non-admin positive/negative security tests, no self-elevation.
+- **ADMIN-02 — TODO:** administration UI for refinery/unit/user memberships; acceptance: authorized add/edit/revoke and audited changes.
+- **ADMIN-03 — TODO:** controlled equipment/tag/procedure master-data changes and audit log; acceptance: provenance, correction reason and history retained.
+- **CORE-01 — BLOCKED:** two-user same-role handover receipt test awaits CORE-08.
+
+**Next execution order:** (1) verify and fix missing membership display; (2) establish admin authorization design; (3) implement unit selector and scoped management; (4) retest handover; (5) expand audited master-data administration.
+
+| Date | Version | Change | Evidence |
+|---|---|---|---|
+| 2026-11-22 | 1.1 | Recorded Administration Center, unit selector and iPhone membership blocker; added acceptance criteria and backlog | User screenshots, DEV membership verification, GitHub code review |
