@@ -257,3 +257,9 @@ This section updates the 2026-10-28 baseline without rewriting historical eviden
 **Administration principles:** Admin permissions are separate from operator/foreman/coordinator/supervisor duties; all administrative mutations must be enforced server-side, scoped to an authorized organization, audited and protected against privilege escalation. A UI dropdown does not create authorization. No silent editing of historical handovers or receipt acknowledgments. Never ship service-role credentials in Flutter.
 
 **Execution priority:** fix OP-17 first; design OP-38; implement OP-37 and OP-39 incrementally; verify OP-16 cross-account; then OP-40. Track commits and tests against each ID. Update this register and `OPERON_STRATEGIC_VISION.md` during each active milestone.
+
+## 15. Account mismatch diagnosis — 2026-11-22
+
+**OP-17 diagnosis:** Supabase auth.users email comparison confirms the screenshot's signed-in account is DEV test account A, while active operator membership was granted to test account B. Thus the screenshot's no-unit message is expected for A, and is not evidence of a broken membership query or RLS. **Status: identity mismatch identified; two-account device acceptance still pending.**
+
+**Immediate test:** sign out of A on iPhone; sign in with B's credentials; refresh shared workflows; verify named unit and role operator; inspect handover and acknowledge only a record created by another operator. Do not assign A a unit just to hide the mismatch unless required by the test plan. Record screenshot and database acknowledgment evidence. OP-37–OP-40 remain PLANNED.
