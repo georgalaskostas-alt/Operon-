@@ -157,3 +157,7 @@ Provide a detailed progress report using the **latest repository state and avail
 | Date | Version | Change | Evidence |
 |---|---|---|---|
 | 2026-11-22 | 1.1 | Recorded Administration Center, unit selector and iPhone membership blocker; added acceptance criteria and backlog | User screenshots, DEV membership verification, GitHub code review |
+
+## 11. Diagnostic update — 2026-11-22
+
+**Root cause of reported iPhone no-unit state identified:** The iPhone screenshot displayed a signed-in account whose email matches DEV test account A (created 2026-11-17 15:25 UTC), not account B (created 15:14 UTC). Account B is the one assigned the active operator membership. A direct auth.users comparison confirmed the identity mismatch without exposing passwords. The no-unit message is therefore consistent with the account A membership state. **Do not claim a Flutter/RLS defect from this screenshot.** Cross-account handover remains untested; next action is sign in as account B, refresh unit workflow, verify selected unit and receipt. If account B fails, investigate further. Admin Center and global unit selection remain planned.
