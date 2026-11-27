@@ -263,3 +263,7 @@ This section updates the 2026-10-28 baseline without rewriting historical eviden
 **OP-17 diagnosis:** Supabase auth.users email comparison confirms the screenshot's signed-in account is DEV test account A, while active operator membership was granted to test account B. Thus the screenshot's no-unit message is expected for A, and is not evidence of a broken membership query or RLS. **Status: identity mismatch identified; two-account device acceptance still pending.**
 
 **Immediate test:** sign out of A on iPhone; sign in with B's credentials; refresh shared workflows; verify named unit and role operator; inspect handover and acknowledge only a record created by another operator. Do not assign A a unit just to hide the mismatch unless required by the test plan. Record screenshot and database acknowledgment evidence. OP-37–OP-40 remain PLANNED.
+
+## 16. New-device installation check — 2026-11-27
+
+**User-provided terminal evidence:** New physical iPhone has Flutter device ID `00008160-001108893E280036`. On branch `agent/initial-app-setup`, `git pull` reported up to date; `flutter pub get` succeeded; `flutter analyze` returned `No issues found`; all 16 Flutter tests passed. `flutter run --release` did **not** install: Flutter requires enabling Developer Mode on this iPhone (Settings → Privacy & Security). Enable Developer Mode/restart, confirm Mac trust, then retry. The 41 newer dependency versions are non-blocking notices. Device install and two-account functional validation remain unverified. Keep OP-17/OP-16 acceptance gates open.
